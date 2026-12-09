@@ -1,0 +1,21 @@
+start: declaration* value
+
+declaration: NAME ":=" value
+
+?value: NUMBER -> number
+      | STRING -> string
+      | array
+      | dictionary
+      | constant
+
+array: "#(" value* ")"
+dictionary: "{" pair* "}"
+pair: NAME "=" value ","
+constant: "$" NAME "$"
+
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+NUMBER: /-?(\d+\.\d*|\.\d+|\d+)([eE][-+]?\d+)?/
+
+%import common.ESCAPED_STRING -> STRING
+%import common.WS
+%ignore WS
